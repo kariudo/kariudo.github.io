@@ -1,4 +1,7 @@
-👋 Hi, I’m @kariudo, and I can't be bothered to actually write a profile because I have better code to write. Cheers!
+# kariudo.dev
 
+Source for my personal site, [kariudo.dev](https://kariudo.dev), served by GitHub Pages.
 
-[![@kariudo's Holopin board](https://holopin.io/api/user/board?user=kariudo)](https://holopin.io/@kariudo)
+It's a single hand-written `index.html` with no build step and no dependencies beyond one web font. Star and repo counts are refreshed from the GitHub API in the browser, with baked-in numbers as the fallback.
+
+To preview locally, open `index.html` in a browser.
