@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hunter Horsman · kariudo</title>
+  <meta name="description" content="Hunter Horsman (kariudo): software developer in Connecticut. Home automation, embedded firmware, Linux desktop tools and small open-source utilities.">
+  <meta property="og:title" content="Hunter Horsman · kariudo">
+  <meta property="og:description" content="Home automation, embedded firmware, Linux desktop tools and small open-source utilities.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/1364939?v=4">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/1364939?v=4&s=64">
+  <style>
+    :root {
+      --bg: #0d1114;
+      --surface: #151b20;
+      --surface-2: #1b232a;
+      --border: #26313a;
+      --text: #e6edf1;
+      --muted: #8b9aa6;
+      --accent: #4fd6a4;
+      --accent-ink: #06291d;
+      --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f7f5;
+        --surface: #ffffff;
+        --surface-2: #eef1ee;
+        --border: #d9dfda;
+        --text: #172026;
+        --muted: #5b6a73;
+        --accent: #0b7a55;
+        --accent-ink: #ffffff;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- nav ---------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--accent); }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+    }
+
+    nav ul a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    nav ul a:hover { color: var(--text); }
+
+    /* ---------- hero ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+      padding: 72px 0 56px;
+    }
+
+    .prompt {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+
+    .prompt::after {
+      content: "▍";
+      margin-left: 2px;
+      animation: blink 1.1s steps(1) infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      text-wrap: balance;
+    }
+
+    .lede {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 0 0 14px;
+    }
+
+    .lede strong { color: var(--text); font-weight: 600; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: border-color .15s, transform .15s;
+    }
+
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--border);
+      display: block;
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      padding: 0;
+      margin: 28px 0 0;
+      list-style: none;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .facts b { color: var(--text); font-weight: 600; }
+
+    /* ---------- sections ---------- */
+    section { padding: 40px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .tag-row li {
+      font-family: var(--mono);
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    /* ---------- cards ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-decoration: none;
+      transition: border-color .15s, transform .15s;
+    }
+
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .card h3 {
+      font-family: var(--mono);
+      font-size: 15px;
+      margin: 0 0 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .card p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .lang::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: var(--c, var(--muted));
+    }
+
+    .stars:empty { display: none; }
+    .stars::before { content: "★ "; color: var(--accent); }
+
+    /* ---------- compact lists ---------- */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 18px 20px;
+    }
+
+    .panel h3 {
+      font-size: 13px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+
+    .panel ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .panel li {
+      padding: 9px 0;
+      border-top: 1px solid var(--border);
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .panel li:first-child { border-top: 0; }
+
+    .panel li a {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .panel li a:hover { color: var(--accent); border-color: var(--accent); }
+
+    footer {
+      margin-top: 40px;
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 40px 0 32px;
+      }
+
+      .avatar { width: 112px; height: 112px; border-radius: 18px; order: -1; }
+      nav ul { gap: 14px; }
+      nav ul li:last-child { display: none; }
+      .section-head { flex-direction: column; gap: 2px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#top"><span>~/</span>kariudo</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#workbench">Workbench</a></li>
+        <li><a href="#upstream">Upstream</a></li>
+        <li><a href="https://github.com/kariudo">GitHub ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap" id="top">
+    <header class="hero">
+      <div>
+        <p class="prompt">$ whoami</p>
+        <h1>Hunter Horsman</h1>
+        <p class="lede">
+          I'm a <strong>software developer in Connecticut</strong>, writing software at
+          <strong>Square 9 Softworks</strong> by day.
+        </p>
+        <p class="lede">
+          Off the clock I automate my house, flash microcontrollers, and build small tools
+          that scratch one very specific itch. Then I open-source them, because somebody
+          else usually has the same itch.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See the projects</a>
+          <a class="btn" href="https://github.com/kariudo">github.com/kariudo ↗</a>
+        </div>
+        <ul class="facts">
+          <li><b>2012</b> on GitHub since</li>
+          <li><b id="repo-count">80+</b> public repos</li>
+          <li><b>CT, USA</b></li>
+        </ul>
+      </div>
+      <img class="avatar" src="https://avatars.githubusercontent.com/u/1364939?v=4&s=400" alt="Hunter Horsman" width="200" height="200">
+    </header>
+
+    <section aria-label="Toolbox">
+      <ul class="tag-row">
+        <li>TypeScript</li>
+        <li>Rust</li>
+        <li>Python</li>
+        <li>C / C++</li>
+        <li>C#</li>
+        <li>Go</li>
+        <li>Shell</li>
+        <li>Home Assistant</li>
+        <li>ESP8266 / ESP32</li>
+        <li>ESPHome</li>
+        <li>Docker</li>
+        <li>Linux</li>
+        <li>Bun</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <h2>Featured projects</h2>
+        <p>The ones other people actually use.</p>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://github.com/kariudo/onewheel-bluetooth">
+          <h3>onewheel-bluetooth</h3>
+          <p>Reads live ride data from a Onewheel over Bluetooth LE, including the unlock handshake for Gemini firmware and later.</p>
+          <div class="meta"><span class="lang" style="--c:#3572A5">Python</span><span class="stars" data-repo="onewheel-bluetooth">32</span></div>
+        </a>
+        <a class="card" href="https://github.com/kariudo/homeassistant-discord-bot">
+          <h3>homeassistant-discord-bot</h3>
+          <p>Bridges Discord voice state into Home Assistant: mute and deafen yourself from automations, and see which friends are online.</p>
+          <div class="meta"><span class="lang" style="--c:#3178c6">TypeScript</span><span class="stars" data-repo="homeassistant-discord-bot">15</span></div>
+        </a>
+        <a class="card" href="https://github.com/kariudo/llama-swap-gnome-extension">
+          <h3>llama-swap-gnome-extension</h3>
+          <p>GNOME Shell indicator for llama-swap. See which local model is loaded, load or unload models, and control the service from the top bar.</p>
+          <div class="meta"><span class="lang" style="--c:#f1e05a">JavaScript</span><span class="stars" data-repo="llama-swap-gnome-extension"></span></div>
+        </a>
+        <a class="card" href="https://github.com/kariudo/aws-vpc-prefix-list-updater">
+          <h3>aws-vpc-prefix-list-updater</h3>
+          <p>Dockerized Rust service that keeps an AWS prefix list pointed at a host with a dynamic external address.</p>
+          <div class="meta"><span class="lang" style="--c:#dea584">Rust</span><span class="stars" data-repo="aws-vpc-prefix-list-updater">2</span></div>
+        </a>
+        <a class="card" href="https://github.com/kariudo/animetarr">
+          <h3>animetarr</h3>
+          <p>Browse the seasonal anime release schedule with full details and send shows to Sonarr in one click.</p>
+          <div class="meta"><span class="lang" style="--c:#3178c6">TypeScript</span><span class="stars" data-repo="animetarr">8</span></div>
+        </a>
+        <a class="card" href="https://github.com/kariudo/yay-polybar">
+          <h3>yay-polybar</h3>
+          <p>Puts pending pacman and AUR updates in your Polybar, with yay a click away.</p>
+          <div class="meta"><span class="lang" style="--c:#89e051">Shell</span><span class="stars" data-repo="yay-polybar">12</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="workbench">
+      <div class="section-head">
+        <h2>More from the workbench</h2>
+        <p>Smaller, weirder, equally loved.</p>
+      </div>
+      <div class="columns">
+        <div class="panel">
+          <h3>Home &amp; hardware</h3>
+          <ul>
+            <li><a href="https://github.com/kariudo/ESPanel">ESPanel</a><br>ESP8266 firmware that puts a wired alarm panel on MQTT.</li>
+            <li><a href="https://github.com/kariudo/oil-tank-volume">oil-tank-volume</a><br>ESPHome component that turns an ultrasonic reading into gallons left in an oval heating-oil tank.</li>
+            <li><a href="https://github.com/kariudo/esp-idf-stepper">esp-idf-stepper</a><br>Stepper motor control in C on ESP-IDF.</li>
+            <li><a href="https://github.com/kariudo/hass-blueprints">hass-blueprints</a><br>Home Assistant automation blueprints.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Linux &amp; infra</h3>
+          <ul>
+            <li><a href="https://github.com/kariudo/framework-13-fingerprint-fix">framework-13-fingerprint-fix</a><br>Fixes the Framework 13 AMD fingerprint reader dying after wake.</li>
+            <li><a href="https://github.com/kariudo/nofus">nofus</a><br>No-fuss Rust daemon that reacts when an NFS mount drops or returns.</li>
+            <li><a href="https://github.com/kariudo/modem-logger">modem-logger</a><br>Scrapes a Netgear CM500 cable modem's signal stats into InfluxDB.</li>
+            <li><a href="https://github.com/kariudo/Hyper-VManagerTray">Hyper-VManagerTray</a><br>Start and stop Hyper-V VMs from the Windows system tray.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Web &amp; libraries</h3>
+          <ul>
+            <li><a href="https://github.com/kariudo/monoco-textarea-bookmarklet">monoco-textarea-bookmarklet</a><br>Bookmarklet that swaps any focused textarea for a Monaco editor. <a href="https://kariudo.dev/monoco-textarea-bookmarklet/demo.html">demo</a></li>
+            <li><a href="https://github.com/kariudo/bun-ha-tui">bun-ha-tui</a><br>Terminal UI experiments with Bun and OpenTUI.</li>
+            <li><a href="https://github.com/kariudo/gopushbullet">gopushbullet</a><br>Go client library for Pushbullet notifications.</li>
+            <li><a href="https://github.com/kariudo?tab=repositories">…and the rest</a><br>Everything else lives on GitHub.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="upstream">
+      <div class="section-head">
+        <h2>Upstream contributions</h2>
+        <p>Patches merged into other people's projects.</p>
+      </div>
+      <div class="columns">
+        <div class="panel">
+          <ul>
+            <li><a href="https://github.com/home-assistant/core/pull/15252">home-assistant/core</a><br>Added the <code>device_tracker.bluetooth_update</code> service.</li>
+            <li><a href="https://github.com/bramstroker/homeassistant-powercalc">homeassistant-powercalc</a><br>Power profiles for Philips Hue bulbs.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <ul>
+            <li><a href="https://github.com/JanDeDobbeleer/oh-my-posh2/pull/199">oh-my-posh</a><br>Fixed a repeated path in the console title.</li>
+            <li><a href="https://github.com/bbanet/bwip-js">bwip-js</a><br>Made barcode request parsing less picky about parameter order.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <ul>
+            <li><a href="https://github.com/babarot/gomi">gomi</a><br>Create the log path when it's missing.</li>
+            <li><a href="https://github.com/black-roland/homeassistant-microsoft-todo">homeassistant-microsoft-todo</a><br>Added a "due today" attribute.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Hunter Horsman</span>
+      <span><a href="https://github.com/kariudo">GitHub</a> · <a href="https://gist.github.com/kariudo">Gists</a> · <a href="https://holopin.io/@kariudo">Holopin</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Progressive enhancement: refresh star and repo counts from the GitHub API.
+    // The numbers baked into the HTML are the fallback if this fails or is rate limited.
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    fetch('https://api.github.com/users/kariudo/repos?per_page=100&type=owner')
+      .then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); })
+      .then(function (repos) {
+        var stars = {};
+        repos.forEach(function (r) { stars[r.name] = r.stargazers_count; });
+        document.querySelectorAll('.stars[data-repo]').forEach(function (el) {
+          var n = stars[el.dataset.repo];
+          if (typeof n === 'number') el.textContent = n > 0 ? n : '';
+        });
+      })
+      .catch(function () { /* keep the baked-in numbers */ });
+
+    fetch('https://api.github.com/users/kariudo')
+      .then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); })
+      .then(function (user) {
+        if (user.public_repos) document.getElementById('repo-count').textContent = user.public_repos;
+      })
+      .catch(function () { /* keep the baked-in number */ });
+  </script>
+</body>
+
+</html>
