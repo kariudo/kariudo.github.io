@@ -280,6 +280,56 @@
       box-shadow: 0 0 0 2px var(--cyan), 0 0 26px rgba(34, 229, 255, .7);
     }
 
+    /* portrait glitch: two tinted copies of the photo, shown as displaced
+       slices in short bursts, while the photo itself jolts */
+    .avatar { animation: jolt 6s step-end infinite; }
+
+    .glitch {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background-image: linear-gradient(var(--tint), var(--tint)), url("https://avatars.githubusercontent.com/u/1364939?v=4&s=400");
+      background-size: cover;
+      background-blend-mode: multiply;
+      mix-blend-mode: screen;
+      opacity: 0;
+      pointer-events: none;
+      animation: 6s step-end infinite;
+    }
+
+    .glitch.a { --tint: #22e5ff; animation-name: glitch-a; }
+    .glitch.b { --tint: #ff2e97; animation-name: glitch-b; }
+
+    @keyframes glitch-a {
+      0%, 61%, 71%, 88%, 93%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+      62% { opacity: 1; transform: translate(-12px, 0); clip-path: inset(12% 0 66% 0); }
+      64% { opacity: 1; transform: translate(9px, 2px); clip-path: inset(55% 0 20% 0); }
+      66% { opacity: 1; transform: translate(-16px, -1px); clip-path: inset(32% 0 46% 0); }
+      68% { opacity: 1; transform: translate(7px, 0); clip-path: inset(76% 0 6% 0); }
+      70% { opacity: 1; transform: translate(-5px, 1px); clip-path: inset(4% 0 84% 0); }
+      89% { opacity: 1; transform: translate(14px, 0); clip-path: inset(40% 0 38% 0); }
+      91% { opacity: 1; transform: translate(-9px, 0); clip-path: inset(18% 0 64% 0); }
+    }
+
+    @keyframes glitch-b {
+      0%, 61%, 71%, 88%, 93%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+      62% { opacity: 1; transform: translate(10px, 1px); clip-path: inset(60% 0 14% 0); }
+      64% { opacity: 1; transform: translate(-13px, 0); clip-path: inset(22% 0 58% 0); }
+      66% { opacity: 1; transform: translate(15px, 0); clip-path: inset(82% 0 4% 0); }
+      68% { opacity: 1; transform: translate(-8px, -2px); clip-path: inset(8% 0 76% 0); }
+      70% { opacity: 1; transform: translate(6px, 0); clip-path: inset(44% 0 36% 0); }
+      89% { opacity: 1; transform: translate(-12px, 0); clip-path: inset(66% 0 16% 0); }
+      91% { opacity: 1; transform: translate(10px, 1px); clip-path: inset(30% 0 52% 0); }
+    }
+
+    @keyframes jolt {
+      0%, 61%, 71%, 88%, 93%, 100% { transform: none; filter: none; }
+      62% { transform: translate(3px, 0) skewX(-4deg); filter: contrast(1.4) hue-rotate(40deg); }
+      65% { transform: translate(-4px, 1px) skewX(5deg); filter: contrast(1.6) saturate(2); }
+      68% { transform: translate(2px, -1px); filter: contrast(1.3) hue-rotate(-30deg); }
+      89% { transform: translate(-3px, 0) skewX(3deg); filter: contrast(1.5); }
+    }
+
     .facts {
       display: flex;
       flex-wrap: wrap;
@@ -583,6 +633,8 @@
       </div>
       <div class="portrait">
         <img class="avatar" src="https://avatars.githubusercontent.com/u/1364939?v=4&s=400" alt="Hunter Horsman" width="200" height="200">
+        <span class="glitch a" aria-hidden="true"></span>
+        <span class="glitch b" aria-hidden="true"></span>
       </div>
     </div>
   </header>
